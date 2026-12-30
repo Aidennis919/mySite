@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="陳德恩（Chen, Te-En）個人網站｜國立嘉義大學資管所畢業、遠雄人壽業務主任，目前投入工研院企業 AI 資安防禦培訓，從風險管理走向數位防禦。">
+  <title>陳德恩 Chen, Te-En｜個人網站與資安作品集</title>
+  <style>
+    /* ==========================================================================
+       1. 設計系統與色彩變數（日間暖米白 / 夜間暖深灰）
+       ========================================================================== */
+    :root {
+      --bg: #F5F1E9;
+      --bg-subtle: #ECE6DA;
+      --surface: #FFFFFF;
+      --surface-elevated: #FCFBF8;
+      --border: #DDD5C7;
+      --border-strong: #C8BEB0;
+
+      --text: #24211D;
+      --text-muted: #5C564D;
+      --text-subtle: #827A6F;
+
+      --primary: #15616D;
+      --primary-hover: #0F4B55;
+      --primary-soft: #E1EFF1;
+
+      --accent: #C27D24;
+      --accent-soft: #FBF0DF;
+
+      --success-bg: #E7F4EC;
+      --success-text: #1F6B43;
+      --success-border: #B7DFC7;
+
+      --danger: #C94035;
+      --danger-soft: #FBE9E7;
+
+      --header-bg: rgba(245, 241, 233, 0.88);
+      --shadow-sm: 0 2px 8px rgba(36, 33, 29, 0.05);
+      --shadow-md: 0 10px 28px rgba(36, 33, 29, 0.08);
+      --shadow-lg: 0 20px 48px rgba(36, 33, 29, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-pill: 999px;
+
+      --header-height: 68px;
+      --container-max: 1120px;
+      --transition: 0.22s ease;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #16191D;
+      --bg-subtle: #1D2127;
+      --surface: #22272E;
+      --surface-elevated: #282E37;
+      --border: #333A44;
+      --border-strong: #464F5C;
+
+      --text: #EFECE6;
+      --text-muted: #B0B5BD;
+      --text-subtle: #858C96;
+
+      --primary: #37A2B4;
+      --primary-hover: #48B5C7;
+      --primary-soft: rgba(55, 162, 180, 0.18);
+
+      --accent: #E6A445;
+      --accent-soft: rgba(230, 164, 69, 0.18);
+
+      --success-bg: rgba(61, 153, 96, 0.18);
+      --success-text: #7BD49D;
+      --success-border: rgba(123, 212, 157, 0.32);
+
+      --danger: #EB6559;
+      --danger-soft: rgba(235, 101, 89, 0.18);
+
+      --header-bg: rgba(22, 25, 29, 0.88);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.52);
+    }
+
+    /* ==========================================================================
+       2. 基礎重置與排版（Mobile-First）
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 16px;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: top var(--transition);
+    }
+
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. 頂部黏性導覽列 (Header & Mobile Menu)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-en {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* 浮動放大背景音樂開關與播放音律條 */
+    .bgm-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 52;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .bgm-fab:hover {
+      transform: scale(1.07);
+      background: var(--primary-soft);
+    }
+
+    .bgm-fab:active {
+      transform: scale(0.96);
+    }
+
+    .bgm-fab svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .bgm-fab.is-playing {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      animation: bgm-pulse 2.2s ease-out infinite;
+    }
+
+    .bgm-fab.is-playing:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    @keyframes bgm-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(21, 97, 109, 0.45), var(--shadow-lg); }
+      70% { box-shadow: 0 0 0 14px rgba(21, 97, 109, 0), var(--shadow-lg); }
+      100% { box-shadow: 0 0 0 0 rgba(21, 97, 109, 0), var(--shadow-lg); }
+    }
+
+    [data-theme="dark"] .bgm-fab.is-playing {
+      animation-name: bgm-pulse-dark;
+    }
+
+    @keyframes bgm-pulse-dark {
+      0% { box-shadow: 0 0 0 0 rgba(55, 162, 180, 0.45), var(--shadow-lg); }
+      70% { box-shadow: 0 0 0 14px rgba(55, 162, 180, 0), var(--shadow-lg); }
+      100% { box-shadow: 0 0 0 0 rgba(55, 162, 180, 0), var(--shadow-lg); }
+    }
+
+    .bgm-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3.5px;
+      width: 26px;
+      height: 24px;
+    }
+
+    .bgm-bars span {
+      display: block;
+      width: 4px;
+      border-radius: 99px;
+      background: currentColor;
+      animation: bgm-eq 0.9s ease-in-out infinite;
+    }
+
+    .bgm-bars span:nth-child(1) { animation-delay: 0s; height: 10px; }
+    .bgm-bars span:nth-child(2) { animation-delay: 0.25s; height: 22px; }
+    .bgm-bars span:nth-child(3) { animation-delay: 0.5s; height: 14px; }
+
+    @keyframes bgm-eq {
+      0%, 100% { height: 6px; }
+      50% { height: 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bgm-bars span,
+      .bgm-fab.is-playing { animation: none; }
+    }
+
+    /* 手機版下拉導覽選單 */
+    .site-nav {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 12px 20px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 55;
+    }
+
+    .site-nav.is-open {
+      display: flex;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .nav-link[aria-current="page"] {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       4. 共用元件（按鈕、膠囊標籤、卡片、網格、區段標題）
+       ========================================================================== */
+    main {
+      padding: 28px 0 64px;
+    }
+
+    main:focus {
+      outline: none;
+    }
+
+    .page-section {
+      padding: 40px 0;
+      scroll-margin-top: calc(var(--header-height) + 12px);
+    }
+
+    .page-section + .page-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .page-section.is-hero {
+      padding-top: 12px;
+      padding-bottom: 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      line-height: 1.28;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+    }
+
+    .section-lead {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      max-width: 68ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: btn-spin 0.7s linear infinite;
+    }
+
+    @keyframes btn-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-muted {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .grid-2,
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* 社群連結列與按鈕 */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-right: 2px;
+      width: 100%;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .social-link:active {
+      transform: scale(0.97);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .hero-social {
+      margin-top: 18px;
+    }
+
+    .contact-social {
+      margin: 0 0 22px;
+    }
+
+    .footer-social {
+      margin-top: 12px;
+    }
+
+    .footer-social .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    @media (min-width: 768px) {
+      .social-label {
+        width: auto;
+      }
+    }
+
+    /* ==========================================================================
+       5. 首頁 Hero 與三大支柱
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+
+    .hero-title .highlight {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 16px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: none;
+    }
+
+    .portrait-card.has-photo .portrait-img {
+      display: block;
+    }
+
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+    }
+
+    .portrait-card.has-photo .portrait-fallback {
+      display: none;
+    }
+
+    .portrait-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(221, 213, 199, 0.9);
+      color: #24211D;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] .portrait-caption {
+      background: rgba(28, 32, 38, 0.88);
+      border-color: rgba(70, 79, 92, 0.85);
+      color: #EFECE6;
+    }
+
+    .portrait-caption-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1.25;
+    }
+
+    .portrait-caption-role {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .portrait-caption-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pillars-wrap {
+      margin-top: 38px;
+    }
+
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pillar-icon.is-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pillar-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 36px;
+    }
+
+    .card-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--transition);
+    }
+
+    .card-link:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       6. 關於我 (About)
+       ========================================================================== */
+    .quote-banner {
+      background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .quote-banner blockquote {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .quote-banner cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .about-story {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .about-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: none;
+    }
+
+    .about-avatar.has-photo img {
+      display: block;
+    }
+
+    .about-avatar-fallback {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .about-avatar.has-photo .about-avatar-fallback {
+      display: none;
+    }
+
+    .about-story-text p {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+    }
+
+    .about-story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .compare-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+    }
+
+    .compare-col.is-cyber {
+      border-color: var(--primary);
+      background: var(--surface-elevated);
+    }
+
+    .compare-col h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 10px 0 12px;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 8px;
+    }
+
+    .bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .compare-note {
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .value-card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .value-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .value-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. 作品集 (Projects)
+       ========================================================================== */
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .project-thumb svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+
+    .project-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .project-actions .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    /* ==========================================================================
+       8. 技術與經歷 (Experience)
+       ========================================================================== */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .exp-header {
+      margin-bottom: 12px;
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .exp-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .exp-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .pipeline-step {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .pipeline-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .pipeline-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pipeline-desc {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .insight-callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 12px 0 14px;
+    }
+
+    /* ==========================================================================
+       9. 資安方向 (Cybersecurity)
+       ========================================================================== */
+    .focus-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 10px 0 2px;
+    }
+
+    .focus-en {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .focus-card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .belief-card {
+      margin-top: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+    }
+
+    .belief-card p {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      max-width: 52ch;
+      margin-inline: auto;
+    }
+
+    /* ==========================================================================
+       10. 聯絡交流 (Contact)
+       ========================================================================== */
+    .topic-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topic-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .topic-card[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-card-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .topic-card-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .contact-form-card {
+      margin-top: 20px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-label .req {
+      color: var(--danger);
+      margin-left: 3px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field-error {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger);
+      margin-top: 5px;
+      min-height: 1.1em;
+    }
+
+    .form-actions,
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .success-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .success-banner.is-visible {
+      display: block;
+    }
+
+    .success-banner p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .success-banner.is-warning {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .success-banner.is-error {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .form-note {
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      line-height: 1.55;
+    }
+
+    .hp-field {
+      display: none !important;
+      visibility: hidden;
+    }
+
+    /* ==========================================================================
+       11. 彈窗系統 (Modals: 詳情 / 站內預覽)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 18, 22, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-elevated);
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 6px 0 2px;
+      line-height: 1.3;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-section {
+      margin-bottom: 18px;
+    }
+
+    .modal-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-section h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+
+    .modal-section p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .modal-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-filename {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      word-break: break-all;
+    }
+
+    .modal-footer-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    /* 站內工具全螢幕預覽彈窗 */
+    .preview-modal .modal-dialog {
+      max-width: 1280px;
+      height: 92vh;
+      max-height: 92vh;
+    }
+
+    .preview-modal .modal-header {
+      padding: 12px 18px;
+      align-items: center;
+    }
+
+    .preview-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .preview-iframe-wrap {
+      flex: 1;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ==========================================================================
+       12. 頁尾、回到頂部與 Toast
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 32px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-links a {
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 25px;
+      bottom: 92px;
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity var(--transition), transform var(--transition), background-color var(--transition);
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translate(-50%, 16px);
+      z-index: 160;
+      background: #24211D;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    [data-theme="dark"] .toast {
+      background: #EFECE6;
+      color: #16191D;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==========================================================================
+       13. 響應式斷點（平板 768px / 桌面 1024px）
+       ========================================================================== */
+    @media (min-width: 768px) {
+      main {
+        padding: 36px 0 76px;
+      }
+
+      .page-section {
+        padding: 56px 0;
+      }
+
+      .page-section.is-hero {
+        padding-top: 24px;
+        padding-bottom: 56px;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .site-nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        gap: 2px;
+      }
+
+      .nav-link {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 0.86rem;
+        border-radius: var(--radius-pill);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.9fr;
+        gap: 40px;
+      }
+
+      .hero-title {
+        font-size: 2.55rem;
+      }
+
+      .portrait-card {
+        max-width: 360px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .about-story {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .compare-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .pipeline {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .form-row-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .modal-header {
+        padding: 18px 24px;
+      }
+
+      .modal-body {
+        padding: 22px 24px;
+      }
+
+      .modal-footer {
+        padding: 14px 24px;
+      }
+
+      .bgm-fab {
+        right: 24px;
+        bottom: 26px;
+        width: 66px;
+        height: 66px;
+      }
+
+      .bgm-fab svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .back-to-top {
+        right: 34px;
+        bottom: 104px;
+      }
+
+      .toast {
+        bottom: 28px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-link {
+        padding: 6px 14px;
+        font-size: 0.9rem;
+      }
+
+      .hero-title {
+        font-size: 3rem;
+      }
+
+      .hero-desc {
+        font-size: 1.05rem;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <!-- 頂部黏性導覽列 -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="陳德恩個人網站首頁">
+        <span class="brand-mark" aria-hidden="true">DC</span>
+        <span class="brand-text">
+          <span class="brand-name">陳德恩</span>
+          <span class="brand-en">Chen, Te-En</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="site-nav" aria-label="主導覽列">
+        <a href="#home" class="nav-link" aria-current="page">首頁</a>
+        <a href="#about" class="nav-link">關於我</a>
+        <a href="#projects" class="nav-link">作品集</a>
+        <a href="#experience" class="nav-link">技術與經歷</a>
+        <a href="#cybersecurity" class="nav-link">資安方向</a>
+        <a href="#contact" class="nav-link">聯絡交流</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切換深色模式" title="切換日／夜間模式">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+          <svg id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="icon-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+
+      <!-- ====================================================================
+           1. 首頁 (Hero + 三大核心支柱)
+           ==================================================================== -->
+      <section id="home" class="page-section is-hero" aria-label="首頁介紹">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              工研院企業 AI 資安防禦培訓中
+            </div>
+            <h1 class="hero-title">你好，我是<span class="highlight">陳德恩</span></h1>
+            <p class="hero-subtitle">從風險管理走向數位防禦的跨界實踐者</p>
+            <p class="hero-desc">
+              我是一位剛從國立嘉義大學資訊管理學系研究所畢業的技術人、同時也是在遠雄人壽累積實戰經驗的業務主任，目前正投入工研院企業 AI 資安防禦培訓，朝資安工程師之路穩健邁進。簡單來說，我是一個看重邏輯與責任感、也喜歡與人真誠交流的跨界實踐者。
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">瀏覽作品集</a>
+              <a href="#contact" class="btn btn-secondary">聯絡交流</a>
+              <a href="#about" class="btn btn-ghost">認識我更多</a>
+            </div>
+            <div class="social-row hero-social" aria-label="個人社群連結">
+              <a href="https://www.linkedin.com/in/dennischen-9177def/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="前往陳德恩的 LinkedIn（另開新分頁）">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://www.facebook.com/chen.di.en.635702/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="前往陳德恩的 Facebook（另開新分頁）">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
+                <span>Facebook</span>
+              </a>
+              <a href="https://www.instagram.com/asd3724663/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="前往陳德恩的 Instagram（另開新分頁）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div id="hero-portrait-card" class="portrait-card">
+              <img id="hero-portrait-img" class="portrait-img" alt="陳德恩個人形象照" referrerpolicy="no-referrer" decoding="async">
+              <div class="portrait-fallback" aria-hidden="true">
+                <!-- 無縫降級：DC 盾牌 SVG -->
+                <svg viewBox="0 0 240 280" width="190" height="220" fill="none">
+                  <path d="M120 18L210 54V132C210 192 172 238 120 258C68 238 30 192 30 132V54L120 18Z" fill="#15616D" fill-opacity="0.14" stroke="#15616D" stroke-width="5"/>
+                  <path d="M120 42L188 70V130C188 178 158 214 120 232C82 214 52 178 52 130V70L120 42Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#C27D24" stroke-width="2.5" stroke-dasharray="6 5"/>
+                  <text x="120" y="148" text-anchor="middle" font-size="52" font-weight="800" fill="#15616D" font-family="system-ui, sans-serif">DC</text>
+                  <text x="120" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#C27D24" letter-spacing="2" font-family="system-ui, sans-serif">SECURITY</text>
+                </svg>
+              </div>
+              <div class="portrait-caption">
+                <div>
+                  <div class="portrait-caption-name">陳德恩 · Chen, Te-En</div>
+                  <div class="portrait-caption-role">風險管理 → 數位防禦</div>
+                </div>
+                <span class="portrait-caption-tag">AI × 資安</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三大核心支柱 -->
+        <div class="pillars-wrap">
+          <div class="grid-3">
+            <article class="card pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h3>技術底蘊</h3>
+              <p>國立嘉義大學資管所畢業，運用 Python 結合 AI、SBERT 與 CKIP 解決實務問題。</p>
+              <a href="#experience" class="card-link" data-exp-filter="tech">
+                查看技術與經歷
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </article>
+
+            <article class="card pillar-card">
+              <div class="pillar-icon is-accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>跨界溝通</h3>
+              <p>遠雄人壽業務主任，擅長將艱澀條款轉譯為淺顯易懂的風險評估方案。</p>
+              <a href="#experience" class="card-link" data-exp-filter="business">
+                了解商業與領導實戰
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </article>
+
+            <article class="card pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>資安防禦</h3>
+              <p>聚焦 AI 模型安全與惡意程式分析，將「信任」與「當責」延伸至數位世界。</p>
+              <a href="#cybersecurity" class="card-link">
+                探索資安學習方向
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. 關於我 (About)
+           ==================================================================== -->
+      <section id="about" class="page-section" aria-labelledby="about-heading">
+        <span class="section-eyebrow">About Me</span>
+        <h2 id="about-heading" class="section-title">關於我與跨界信念</h2>
+        <p class="section-lead">從人身與財務的風險防護，走到企業資產與系統安全的數位防線。</p>
+
+        <div class="quote-banner">
+          <blockquote>「每一次簽約，都代表一份責任。」</blockquote>
+          <cite>—— 陪伴我從保險業走向資安領域的核心起點</cite>
+        </div>
+
+        <div class="card about-story">
+          <div id="about-avatar" class="about-avatar">
+            <img id="about-avatar-img" alt="陳德恩頭像" referrerpolicy="no-referrer" decoding="async">
+            <span class="about-avatar-fallback" aria-hidden="true">DC</span>
+          </div>
+          <div class="about-story-text">
+            <p>
+              這句在保險業陪伴我至今的信念，正是我決定踏入資安領域的起點。過去，我透過傾聽與分析，協助身邊的人規劃人身與財務的風險防護；如今，我正將這份對「信任」與「當責」的重視，延伸到數位世界，期許自己成為能守護企業資產與系統安全的工程師。
+            </p>
+            <p>
+              擁有資訊管理研究所的技術訓練，加上第一線業務主任的溝通歷練，讓我既能靜下心拆解非結構化資料與系統邏輯，也能站在使用者的角度，把複雜的風險清楚說給團隊聽。
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-box">
+          <div class="compare-col">
+            <span class="pill pill-accent">過去累積 · 保險實戰</span>
+            <h3>人身與財務風險防護</h3>
+            <ul class="bullet-list">
+              <li>傾聽不同背景客戶的需求與家庭／財務結構</li>
+              <li>盤點潛在缺口，轉譯艱澀的條款與理賠架構</li>
+              <li>協助對方在充分理解下做出合適決策</li>
+              <li>以真誠與負責建立長期信任，晉升業務主任</li>
+            </ul>
+          </div>
+
+          <div class="compare-col is-cyber">
+            <span class="pill">現在延伸 · 資安工程</span>
+            <h3>企業資產與系統安全</h3>
+            <ul class="bullet-list">
+              <li>盤點系統、帳號、資料流向與潛在暴露面</li>
+              <li>將技術弱點、異常日誌轉譯為決策與優先順序</li>
+              <li>以 AI 模型安全與惡意程式分析強化防禦深度</li>
+              <li>以嚴謹邏輯與當責態度守護組織數位資產</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-note">
+          保險與資安的底層邏輯其實完全相通——本質上都是「風險管理」，差別只在於守護的對象不同。
+        </div>
+
+        <div class="grid-3">
+          <article class="card value-card">
+            <h3><span class="value-num tabular-nums">01</span> 邏輯嚴謹</h3>
+            <p>習慣從問題定義與底層事實出發，確保每個判斷與方案都有可驗證的依據。</p>
+          </article>
+          <article class="card value-card">
+            <h3><span class="value-num tabular-nums">02</span> 當責信任</h3>
+            <p>把每份託付視為責任，不只追求「做完」，更在意是否真正降低風險、守住邊界。</p>
+          </article>
+          <article class="card value-card">
+            <h3><span class="value-num tabular-nums">03</span> 真誠溝通</h3>
+            <p>樂於跨界交流，善用白話與視覺化把專業知識轉譯成團隊與利害關係人的共同語言。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. 作品集 (Projects)
+           ==================================================================== -->
+      <section id="projects" class="page-section" aria-labelledby="projects-heading">
+        <span class="section-eyebrow">Projects</span>
+        <h2 id="projects-heading" class="section-title">離線單檔實作作品集</h2>
+        <p class="section-lead">
+          以下 4 項工具皆遵循「資料零外傳（Local-Only）」與「確定性可稽核」原則開發，不依賴外部 CDN 或後端伺服器，直接於瀏覽器記憶體完成解析與運算。
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="作品分類篩選">
+          <button type="button" class="filter-btn" data-proj-filter="all" aria-pressed="true">全部作品 (4)</button>
+          <button type="button" class="filter-btn" data-proj-filter="netops" aria-pressed="false">網路維運</button>
+          <button type="button" class="filter-btn" data-proj-filter="security" aria-pressed="false">資安與隱私</button>
+          <button type="button" class="filter-btn" data-proj-filter="data" aria-pressed="false">資料工程與對帳</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- 作品 1：企業網路監控臺 -->
+          <article class="card project-card" data-proj-category="netops">
+            <div class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 480 270" fill="none">
+                <rect width="480" height="270" fill="#EAE5DC"/>
+                <rect width="480" height="32" fill="#FFFFFF"/>
+                <rect x="14" y="9" width="14" height="14" rx="4" fill="#15616D"/>
+                <rect x="36" y="12" width="84" height="8" rx="4" fill="#2A2723"/>
+                <rect x="392" y="10" width="74" height="12" rx="6" fill="#E1EFF1"/>
+                <!-- 左側欄 -->
+                <rect x="0" y="32" width="142" height="184" fill="#FFFFFF"/>
+                <rect x="12" y="46" width="110" height="10" rx="4" fill="#2A2723"/>
+                <rect x="12" y="66" width="26" height="26" rx="6" fill="#FBE9E7"/>
+                <rect x="43" y="66" width="26" height="26" rx="6" fill="#FCF3E3"/>
+                <rect x="74" y="66" width="26" height="26" rx="6" fill="#E6F4EC"/>
+                <rect x="105" y="66" width="26" height="26" rx="6" fill="#ECEAE6"/>
+                <rect x="12" y="104" width="118" height="30" rx="7" fill="#F0ECE4" stroke="#D94336" stroke-width="1"/>
+                <rect x="12" y="142" width="118" height="28" rx="7" fill="#F0ECE4"/>
+                <rect x="12" y="178" width="118" height="26" rx="7" fill="#F0ECE4"/>
+                <!-- 右側 3D 等距底板 -->
+                <polygon points="310,66 446,120 310,178 174,120" fill="#F6F2EA" stroke="#C9C0B1" stroke-width="2"/>
+                <polygon points="246,136 286,154 252,168 212,150" fill="#D94336" fill-opacity="0.22"/>
+                <polygon points="274,84 314,100 280,114 240,98" fill="#E59A24" fill-opacity="0.22"/>
+                <!-- 拋物飛線 -->
+                <path d="M310 118 Q282 78 248 148" stroke="#D94336" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M310 118 Q292 64 276 96" stroke="#E59A24" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M310 118 Q352 72 388 122" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.78"/>
+                <path d="M310 118 Q340 94 358 148" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.78"/>
+                <circle cx="310" cy="118" r="10" fill="#15616D" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="248" cy="148" r="5" fill="#D94336" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="276" cy="96" r="5" fill="#E59A24" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="388" cy="122" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="358" cy="148" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <!-- 底部多軌時間軸 -->
+                <rect x="0" y="216" width="480" height="54" fill="#FFFFFF"/>
+                <rect x="14" y="226" width="452" height="32" rx="6" fill="#F0ECE4"/>
+                <line x1="112" y1="230" x2="112" y2="254" stroke="#D94336" stroke-width="2.5"/>
+                <line x1="205" y1="230" x2="205" y2="254" stroke="#D94336" stroke-width="2.5"/>
+                <line x1="298" y1="230" x2="298" y2="254" stroke="#D94336" stroke-width="2.5"/>
+                <line x1="232" y1="238" x2="232" y2="254" stroke="#E59A24" stroke-width="2"/>
+                <line x1="348" y1="226" x2="348" y2="258" stroke="#15616D" stroke-width="2"/>
+                <circle cx="348" cy="226" r="3.5" fill="#15616D"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">網路維運</span>
+                <span class="pill pill-accent">100% 離線單檔</span>
+              </div>
+              <h3 class="project-title">企業網路監控臺</h3>
+              <span class="project-sub">Wi-Fi 7 NetOps Console · 網路監控室ver2.html</span>
+              <p class="project-desc">
+                專為 ASUS RT-BE82U 打造的離線日誌取證與 3D 互動監控平臺。具備三步驟匯入對帳、MAC 正規化與訊噪分離、雙模 3D 場景、雙層拋物流光飛線，以及多軌 5 分鐘異常時間軸回放。
+              </p>
+              <div class="tag-row">
+                <span class="pill pill-muted">Syslog 解析</span>
+                <span class="pill pill-muted">雙模 3D</span>
+                <span class="pill pill-muted">Canvas 等距投影</span>
+                <span class="pill pill-muted">多軌時間軸</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-project="netops">查看架構與詳情</button>
+                <a href="https://ai365.fans/artwork.html?id=9ea6d2c1-22cf-48e4-8bda-1f5e247f7813" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-launch-project="netops">開啟工具 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 2：完全離線個資去識別化工具 -->
+          <article class="card project-card" data-proj-category="security">
+            <div class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 480 270" fill="none">
+                <rect width="480" height="270" fill="#F4F6F9"/>
+                <rect width="480" height="44" fill="#113B3A"/>
+                <rect x="18" y="14" width="150" height="10" rx="5" fill="#FFFFFF"/>
+                <rect x="330" y="13" width="132" height="18" rx="9" fill="#10B981" fill-opacity="0.24" stroke="#34D399"/>
+                <!-- KPI Strip -->
+                <rect x="18" y="58" width="104" height="42" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="131" y="58" width="104" height="42" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="244" y="58" width="104" height="42" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="357" y="58" width="105" height="42" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="30" y="76" width="38" height="12" rx="4" fill="#1E293B"/>
+                <rect x="143" y="76" width="30" height="12" rx="4" fill="#1E293B"/>
+                <rect x="256" y="76" width="34" height="12" rx="4" fill="#DC2626"/>
+                <rect x="369" y="76" width="34" height="12" rx="4" fill="#0F766E"/>
+                <!-- 規則與遮罩對照表 -->
+                <rect x="18" y="112" width="444" height="140" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="18" y="112" width="444" height="28" rx="10" fill="#F1F5F9"/>
+                <rect x="32" y="152" width="66" height="8" rx="4" fill="#1E293B"/>
+                <rect x="122" y="150" width="48" height="14" rx="7" fill="#FEE2E2"/>
+                <rect x="196" y="152" width="76" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="298" y="150" width="96" height="14" rx="7" fill="#CCFBF1"/>
+                <line x1="28" y1="178" x2="452" y2="178" stroke="#E2E8F0"/>
+                <rect x="32" y="190" width="72" height="8" rx="4" fill="#1E293B"/>
+                <rect x="122" y="188" width="48" height="14" rx="7" fill="#FEE2E2"/>
+                <rect x="196" y="190" width="82" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="298" y="188" width="110" height="14" rx="7" fill="#CCFBF1"/>
+                <line x1="28" y1="216" x2="452" y2="216" stroke="#E2E8F0"/>
+                <rect x="32" y="226" width="60" height="8" rx="4" fill="#1E293B"/>
+                <rect x="122" y="224" width="48" height="14" rx="7" fill="#FEF3C7"/>
+                <rect x="196" y="226" width="68" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="298" y="224" width="88" height="14" rx="7" fill="#CCFBF1"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">資安與隱私</span>
+                <span class="pill pill-accent">100% 離線單檔</span>
+              </div>
+              <h3 class="project-title">完全離線個資去識別化工具</h3>
+              <span class="project-sub">Local-Only PII De-identifier · 去識別化工具v2.html</span>
+              <p class="project-desc">
+                自動偵測姓名、身分證、手機、Email、帳號與金額等敏感欄位，提供假名化、遮罩、泛化、等比例縮放、數值微擾與完全抹除六大策略，支援即時對照、JSON 規則存取與稽核報表。
+              </p>
+              <div class="tag-row">
+                <span class="pill pill-muted">六大去識別策略</span>
+                <span class="pill pill-muted">FNV-1a 加鹽假名</span>
+                <span class="pill pill-muted">JSON 規則範本</span>
+                <span class="pill pill-muted">5 組模擬資料</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-project="pii">查看架構與詳情</button>
+                <a href="https://ai365.fans/artwork.html?id=91998c0e-4e50-4260-9b83-8cc2fe81faf8" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-launch-project="pii">開啟工具 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 3：離線多檔 Excel CSV 自動合併與彙整對帳工具 -->
+          <article class="card project-card" data-proj-category="data">
+            <div class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 480 270" fill="none">
+                <rect width="480" height="270" fill="#F4F6F9"/>
+                <rect width="480" height="40" fill="#0F172A"/>
+                <rect x="18" y="10" width="20" height="20" rx="5" fill="#2563EB"/>
+                <rect x="46" y="15" width="168" height="9" rx="4" fill="#F8FAFC"/>
+                <rect x="366" y="12" width="96" height="16" rx="8" fill="#0D9488" fill-opacity="0.28" stroke="#5EEAD4"/>
+                <!-- 左側 3 份來源檔案 -->
+                <rect x="18" y="58" width="114" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <rect x="28" y="68" width="28" height="12" rx="4" fill="#DBEAFE"/>
+                <rect x="62" y="70" width="56" height="7" rx="3.5" fill="#1E293B"/>
+                <rect x="28" y="88" width="88" height="5" rx="2.5" fill="#CBD5E1"/>
+                <rect x="28" y="98" width="64" height="5" rx="2.5" fill="#E2E8F0"/>
+
+                <rect x="18" y="122" width="114" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <rect x="28" y="132" width="28" height="12" rx="4" fill="#CCFBF1"/>
+                <rect x="62" y="134" width="56" height="7" rx="3.5" fill="#1E293B"/>
+                <rect x="28" y="152" width="88" height="5" rx="2.5" fill="#CBD5E1"/>
+                <rect x="28" y="162" width="72" height="5" rx="2.5" fill="#E2E8F0"/>
+
+                <rect x="18" y="186" width="114" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <rect x="28" y="196" width="28" height="12" rx="4" fill="#FEF3C7"/>
+                <rect x="62" y="198" width="56" height="7" rx="3.5" fill="#1E293B"/>
+                <rect x="28" y="216" width="82" height="5" rx="2.5" fill="#CBD5E1"/>
+                <rect x="28" y="226" width="58" height="5" rx="2.5" fill="#E2E8F0"/>
+
+                <!-- 匯流曲線 -->
+                <path d="M132 84 C162 84 162 148 192 148" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M132 148 L192 148" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M132 212 C162 212 162 148 192 148" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="192" cy="148" r="14" fill="#15616D" stroke="#FFFFFF" stroke-width="2.5"/>
+                <path d="M187 148 L197 148 M193 144 L197 148 L193 152" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="206" y1="148" x2="226" y2="148" stroke="#15616D" stroke-width="2.2"/>
+
+                <!-- 右側合併總表（含溯源欄與重複警示列） -->
+                <rect x="226" y="58" width="236" height="180" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <rect x="226" y="58" width="236" height="28" rx="10" fill="#1E293B"/>
+                <rect x="236" y="68" width="44" height="7" rx="3.5" fill="#5EEAD4"/>
+                <rect x="292" y="68" width="42" height="7" rx="3.5" fill="#CBD5E1"/>
+                <rect x="348" y="68" width="42" height="7" rx="3.5" fill="#CBD5E1"/>
+                <rect x="404" y="68" width="44" height="7" rx="3.5" fill="#CBD5E1"/>
+                <!-- 溯源底色欄 -->
+                <rect x="227" y="86" width="60" height="151" fill="#F0FDFA"/>
+                <line x1="287" y1="86" x2="287" y2="237" stroke="#CCFBF1"/>
+                <!-- 一般列 -->
+                <rect x="238" y="98" width="38" height="7" rx="3.5" fill="#0F766E"/>
+                <rect x="296" y="98" width="48" height="7" rx="3.5" fill="#94A3B8"/>
+                <rect x="356" y="98" width="36" height="7" rx="3.5" fill="#94A3B8"/>
+                <rect x="408" y="98" width="38" height="7" rx="3.5" fill="#1E293B"/>
+                <line x1="234" y1="118" x2="454" y2="118" stroke="#E2E8F0"/>
+                <rect x="238" y="130" width="38" height="7" rx="3.5" fill="#0F766E"/>
+                <rect x="296" y="130" width="44" height="7" rx="3.5" fill="#94A3B8"/>
+                <rect x="356" y="130" width="40" height="7" rx="3.5" fill="#94A3B8"/>
+                <rect x="408" y="130" width="38" height="7" rx="3.5" fill="#1E293B"/>
+                <line x1="234" y1="150" x2="454" y2="150" stroke="#E2E8F0"/>
+                <!-- 重複標記警示列 -->
+                <rect x="227" y="151" width="234" height="32" fill="#FFFBEB"/>
+                <rect x="238" y="163" width="38" height="7" rx="3.5" fill="#B45309"/>
+                <rect x="296" y="163" width="52" height="7" rx="3.5" fill="#D97706"/>
+                <rect x="356" y="161" width="34" height="12" rx="6" fill="#FDE68A"/>
+                <rect x="408" y="163" width="38" height="7" rx="3.5" fill="#92400E"/>
+                <line x1="234" y1="183" x2="454" y2="183" stroke="#E2E8F0"/>
+                <rect x="238" y="195" width="38" height="7" rx="3.5" fill="#0F766E"/>
+                <rect x="296" y="195" width="46" height="7" rx="3.5" fill="#94A3B8"/>
+                <rect x="356" y="195" width="38" height="7" rx="3.5" fill="#94A3B8"/>
+                <rect x="408" y="195" width="38" height="7" rx="3.5" fill="#1E293B"/>
+                <!-- 底部彙整列 -->
+                <rect x="227" y="214" width="234" height="23" rx="6" fill="#E2E8F0"/>
+                <rect x="238" y="222" width="66" height="7" rx="3.5" fill="#0F172A"/>
+                <rect x="400" y="222" width="46" height="7" rx="3.5" fill="#15616D"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill pill-accent">資料工程與對帳</span>
+                <span class="pill">100% 離線單檔</span>
+              </div>
+              <h3 class="project-title">離線多檔 Excel CSV 自動合併與彙整對帳工具</h3>
+              <span class="project-sub">Offline Multi-File Merge &amp; Audit · 離線多檔Excel_CSV合併工具.html</span>
+              <p class="project-desc">
+                一次批次匯入多份 .xlsx / .xls / .csv 報表，提供聯集／交集／基準檔欄位對齊、別名對應、自動附加來源溯源欄位、主鍵去重稽核與快速分組彙整（SUM / COUNT / AVG / MIN / MAX）。
+              </p>
+              <div class="tag-row">
+                <span class="pill pill-muted">Schema 對齊</span>
+                <span class="pill pill-muted">來源溯源欄位</span>
+                <span class="pill pill-muted">去重稽核清單</span>
+                <span class="pill pill-muted">SheetJS / CSV</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-project="merge">查看架構與詳情</button>
+                <a href="https://ai365.fans/artwork.html?id=e9058d19-96eb-4362-b590-bbc7352b2838" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-launch-project="merge">開啟工具 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 4：離線出貨單主從套表自動化系統｜ExcelJS + JSZip -->
+          <article class="card project-card" data-proj-category="data">
+            <div class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 480 270" fill="none">
+                <rect width="480" height="270" fill="#F4F6F9"/>
+                <rect width="480" height="40" fill="#0F3D3E"/>
+                <rect x="18" y="10" width="20" height="20" rx="5" fill="#C27D24"/>
+                <rect x="46" y="15" width="182" height="9" rx="4" fill="#F8FAFC"/>
+                <rect x="352" y="12" width="110" height="16" rx="8" fill="#FBF0DF" fill-opacity="0.2" stroke="#F6C885"/>
+                <!-- 左上：資料來源檔 -->
+                <rect x="18" y="58" width="136" height="72" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <rect x="18" y="58" width="136" height="22" rx="9" fill="#E1EFF1"/>
+                <rect x="30" y="65" width="58" height="7" rx="3.5" fill="#15616D"/>
+                <rect x="30" y="90" width="112" height="6" rx="3" fill="#94A3B8"/>
+                <rect x="30" y="103" width="96" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="30" y="116" width="104" height="6" rx="3" fill="#CBD5E1"/>
+                <!-- 左下：固定格式模板檔（含 {{}} 佔位符） -->
+                <rect x="18" y="146" width="136" height="84" rx="9" fill="#FFFFFF" stroke="#15616D" stroke-width="1.5"/>
+                <rect x="30" y="158" width="68" height="8" rx="4" fill="#0F172A"/>
+                <rect x="30" y="174" width="48" height="14" rx="4" fill="#FBF0DF" stroke="#E6A445"/>
+                <rect x="84" y="174" width="58" height="14" rx="4" fill="#E1EFF1" stroke="#37A2B4"/>
+                <rect x="30" y="196" width="112" height="6" rx="3" fill="#E2E8F0"/>
+                <rect x="30" y="209" width="76" height="12" rx="4" fill="#FBF0DF" stroke="#E6A445"/>
+                <!-- 中央引擎節點 -->
+                <path d="M154 94 C180 94 180 144 206 144" stroke="#15616D" stroke-width="2.2"/>
+                <path d="M154 188 C180 188 180 144 206 144" stroke="#C27D24" stroke-width="2.2"/>
+                <rect x="206" y="116" width="84" height="56" rx="12" fill="#15616D" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="248" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">ExcelJS</text>
+                <text x="248" y="156" text-anchor="middle" font-size="9.5" font-weight="600" fill="#CCFBF1" font-family="system-ui, sans-serif">格式保真套表</text>
+                <line x1="290" y1="144" x2="318" y2="144" stroke="#15616D" stroke-width="2.2"/>
+                <!-- 右側：堆疊輸出檔 + ZIP 封裝 -->
+                <rect x="326" y="64" width="128" height="72" rx="8" fill="#E2E8F0"/>
+                <rect x="322" y="70" width="128" height="72" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+                <rect x="318" y="76" width="128" height="72" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+                <rect x="330" y="88" width="44" height="12" rx="4" fill="#ECFDF5"/>
+                <rect x="380" y="90" width="54" height="7" rx="3.5" fill="#065F46"/>
+                <rect x="330" y="110" width="104" height="6" rx="3" fill="#CBD5E1"/>
+                <rect x="330" y="123" width="88" height="6" rx="3" fill="#CBD5E1"/>
+                <!-- ZIP 卡片 -->
+                <rect x="318" y="164" width="128" height="46" rx="9" fill="#0F172A"/>
+                <rect x="332" y="177" width="38" height="20" rx="5" fill="#C27D24"/>
+                <text x="351" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">ZIP</text>
+                <rect x="380" y="180" width="54" height="6" rx="3" fill="#F8FAFC"/>
+                <rect x="380" y="191" width="38" height="5" rx="2.5" fill="#94A3B8"/>
+                <!-- 底部非同步進度條 -->
+                <rect x="18" y="244" width="444" height="10" rx="5" fill="#E2E8F0"/>
+                <rect x="18" y="244" width="356" height="10" rx="5" fill="#15616D"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill pill-accent">資料工程與對帳</span>
+                <span class="pill">100% 離線單檔</span>
+              </div>
+              <h3 class="project-title">離線出貨單主從套表自動化系統｜ExcelJS + JSZip</h3>
+              <span class="project-sub">Offline Template Automation · 離線出貨單套表系統.html</span>
+              <p class="project-desc">
+                讀取同資料夾離線 ExcelJS 與 JSZip，上傳資料檔與固定格式模板後自動掃描 <code>{{佔位符}}</code>（含 RichText 防拆斷），保留原始樣式與公式並以非同步批次匯出 ZIP 或單一多工作表檔案。
+              </p>
+              <div class="tag-row">
+                <span class="pill pill-muted">ExcelJS 保真</span>
+                <span class="pill pill-muted">JSZip 批次封裝</span>
+                <span class="pill pill-muted">RichText 佔位符</span>
+                <span class="pill pill-muted">模板不可變性</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-project="template">查看架構與詳情</button>
+                <a href="https://ai365.fans/artwork.html?id=b081d582-f9e0-4e9f-b820-5c4d138f2347" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-launch-project="template">開啟工具 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. 技術與經歷 (Experience)
+           ==================================================================== -->
+      <section id="experience" class="page-section" aria-labelledby="exp-heading">
+        <span class="section-eyebrow">Experience</span>
+        <h2 id="exp-heading" class="section-title">技術底蘊與跨界經歷</h2>
+        <p class="section-lead">結合 AI 文本工程、大型活動統籌與第一線商業溝通的完整歷練。</p>
+
+        <div class="filter-bar" role="group" aria-label="經歷分類篩選">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部經歷</button>
+          <button type="button" class="filter-btn" data-filter="tech" aria-pressed="false">技術與研究</button>
+          <button type="button" class="filter-btn" data-filter="leadership" aria-pressed="false">專案領導</button>
+          <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">商業實戰</button>
+        </div>
+
+        <div class="exp-stack">
+          <!-- 技術與研究 -->
+          <article class="card exp-card" data-category="tech">
+            <div class="exp-header">
+              <div class="exp-meta">
+                <span class="pill">技術與研究</span>
+                <span class="pill pill-muted">碩士學位 · 資訊管理</span>
+              </div>
+              <h3 class="exp-title">國立嘉義大學資訊管理學系研究所｜碩士論文與 AI 實作</h3>
+            </div>
+            <p>
+              我在研究所期間熱衷於運用 Python 結合 AI 解決實務問題。我的碩士論文整合了語言模型、機器學習演算法，以及 SBERT、CKIP 等語意理解工具，獨立完成從問題定義、資料清洗、模型訓練到結果驗證的完整流程，成功將傳統仰賴人工與主觀填答的問卷調查，轉化為自動化的預測模型。
+            </p>
+            <div class="pipeline" aria-label="碩士論文實作流程">
+              <div class="pipeline-step">
+                <div class="pipeline-num tabular-nums">STEP 01</div>
+                <div class="pipeline-label">問題定義</div>
+                <div class="pipeline-desc">問卷自動化與指標設計</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num tabular-nums">STEP 02</div>
+                <div class="pipeline-label">資料清洗</div>
+                <div class="pipeline-desc">CKIP 斷詞與文本前處理</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num tabular-nums">STEP 03</div>
+                <div class="pipeline-label">模型訓練</div>
+                <div class="pipeline-desc">SBERT 語意向量 × ML</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num tabular-nums">STEP 04</div>
+                <div class="pipeline-label">結果驗證</div>
+                <div class="pipeline-desc">效能評估與工程落地</div>
+              </div>
+            </div>
+            <p>
+              這段經歷不僅讓我具備將非結構化文本落地為工程方案的能力，也為我未來處理異常行為、日誌或惡意文本偵測打下基礎。
+            </p>
+            <div class="tag-row" style="margin-bottom:0;">
+              <span class="pill pill-muted">Python</span>
+              <span class="pill pill-muted">語言模型</span>
+              <span class="pill pill-muted">機器學習</span>
+              <span class="pill pill-muted">SBERT</span>
+              <span class="pill pill-muted">CKIP</span>
+              <span class="pill pill-muted">非結構化文本</span>
+            </div>
+          </article>
+
+          <!-- 專案領導 -->
+          <article class="card exp-card" data-category="leadership">
+            <div class="exp-header">
+              <div class="exp-meta">
+                <span class="pill pill-accent">專案領導</span>
+                <span class="pill pill-muted">活動統籌</span>
+              </div>
+              <h3 class="exp-title">系友盃羽球賽｜項目負責人</h3>
+            </div>
+            <p>除了研究之外，我也一手統籌「系友盃羽球賽」，在有限時間與人力下完成跨屆賽事規劃與執行：</p>
+            <ul class="bullet-list" style="margin-bottom:14px;">
+              <li><strong>賽程規劃：</strong>安排賽制、場地動線與時間表，確保活動流程順暢不延誤。</li>
+              <li><strong>跨屆人脈聯繫：</strong>協調在校生與畢業系友溝通窗口，彙整報名與物資需求。</li>
+              <li><strong>現場突發狀況排除：</strong>即時應對賽程調度與現場狀況，累積穩健的專案執行力與團隊協調經驗。</li>
+            </ul>
+            <div class="tag-row" style="margin-bottom:0;">
+              <span class="pill pill-muted">專案統籌</span>
+              <span class="pill pill-muted">賽程規劃</span>
+              <span class="pill pill-muted">跨屆協調</span>
+              <span class="pill pill-muted">臨場應變</span>
+            </div>
+          </article>
+
+          <!-- 商業實戰 -->
+          <article class="card exp-card" data-category="business">
+            <div class="exp-header">
+              <div class="exp-meta">
+                <span class="pill">商業實戰</span>
+                <span class="pill pill-accent">晉升職等</span>
+              </div>
+              <h3 class="exp-title">遠雄人壽｜業務主任</h3>
+            </div>
+            <p>
+              在遠雄人壽的歷練，教會我如何與「人」溝通。我很享受與不同背景的客戶交流，並擅長將艱澀的保險條款與理賠架構，轉譯為淺顯易懂的風險評估方案，幫助對方在充分理解下做出決策。憑藉這份真誠與對客戶負責的態度，我成功累積了信任並晉升為業務主任。
+            </p>
+            <div class="insight-callout">
+              這段經歷雖然跨界，卻讓我體悟到保險與資安的底層邏輯其實完全相通——本質上都是「風險管理」，差別只在於守護的對象不同。
+            </div>
+            <div class="tag-row" style="margin-bottom:0;">
+              <span class="pill pill-muted">風險評估</span>
+              <span class="pill pill-muted">條款轉譯</span>
+              <span class="pill pill-muted">客戶溝通</span>
+              <span class="pill pill-muted">信任與當責</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. 資安方向 (Cybersecurity)
+           ==================================================================== -->
+      <section id="cybersecurity" class="page-section" aria-labelledby="cyber-heading">
+        <span class="section-eyebrow">Cybersecurity Focus</span>
+        <h2 id="cyber-heading" class="section-title">資安培訓與學習方向</h2>
+        <p class="section-lead">
+          為了讓技術底蘊與風險思維完美銜接，我在目前的<strong>工研院企業 AI 資安防禦培訓</strong>課程中，聚焦於以下三大主軸穩健推進。
+        </p>
+
+        <div class="grid-3">
+          <article class="card focus-card">
+            <span class="pill">核心聚焦 01</span>
+            <h3>AI 模型安全</h3>
+            <span class="focus-en">AI Model Security</span>
+            <p>
+              結合研究所 NLP 與機器學習背景，關注企業導入 AI 過程中的模型弱點、提示詞注入、資料外洩邊界與防護治理策略，守護 AI 系統的可靠性。
+            </p>
+          </article>
+
+          <article class="card focus-card">
+            <span class="pill pill-accent">核心聚焦 02</span>
+            <h3>惡意程式分析</h3>
+            <span class="focus-en">Malware Analysis</span>
+            <p>
+              延伸過去處理非結構化文本與系統日誌的能力，學習從靜態特徵、動態行為觀察與異常事件脈絡切入，培養威脅拆解與根因定位思維。
+            </p>
+          </article>
+
+          <article class="card focus-card">
+            <span class="pill">同步推進 03</span>
+            <h3>基礎資安證照備考</h3>
+            <span class="focus-en">Security Certification Prep</span>
+            <p>
+              同步準備考取基礎資安證照，系統化整合網路安全、存取控制、系統加固與風險合規觀念，持續驗證並打實資安工程師的實務基本功。
+            </p>
+          </article>
+        </div>
+
+        <div class="belief-card">
+          <p>「我相信，一位優秀的資安工程師不只要懂技術，更要懂得理解人、扛起責任。」</p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. 聯絡交流 (Contact)
+           ==================================================================== -->
+      <section id="contact" class="page-section" aria-labelledby="contact-heading">
+        <span class="section-eyebrow">Contact</span>
+        <h2 id="contact-heading" class="section-title">聯絡與交流</h2>
+        <p class="section-lead">
+          我是德恩，非常歡迎各位前輩與夥伴私訊交流資安工程師職缺、探討 AI 模型安全與惡意程式分析，或單純聊聊、拓展跨界人脈！
+        </p>
+
+        <div class="social-row contact-social" aria-label="直接透過社群平台聯繫">
+          <span class="social-label">直接私訊：</span>
+          <a href="https://www.linkedin.com/in/dennischen-9177def/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="透過 LinkedIn 聯繫陳德恩（另開新分頁）">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://www.facebook.com/chen.di.en.635702/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="透過 Facebook 聯繫陳德恩（另開新分頁）">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/asd3724663/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="透過 Instagram 聯繫陳德恩（另開新分頁）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+
+        <div class="grid-3" role="group" aria-label="快速選擇交流主題">
+          <button type="button" class="topic-card" data-topic="資安工程師職缺交流" aria-pressed="true">
+            <span class="topic-card-title">資安工程師職缺交流</span>
+            <span class="topic-card-desc">歡迎推薦或討論相關工程職缺與面試機會。</span>
+          </button>
+          <button type="button" class="topic-card" data-topic="探討 AI 模型安全與惡意程式分析" aria-pressed="false">
+            <span class="topic-card-title">技術探討與經驗分享</span>
+            <span class="topic-card-desc">交流 AI 模型安全、惡意程式分析或離線工具。</span>
+          </button>
+          <button type="button" class="topic-card" data-topic="跨界人脈與單純聊聊" aria-pressed="false">
+            <span class="topic-card-title">跨界人脈與單純聊聊</span>
+            <span class="topic-card-desc">歡迎不同領域的夥伴互相認識、激盪想法。</span>
+          </button>
+        </div>
+
+        <div class="card contact-form-card">
+          <form id="contact-form" novalidate>
+            <!-- 隱藏防垃圾信陷阱欄位（一般訪客不會看到） -->
+            <input type="checkbox" id="contact-botcheck" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">您的稱呼<span class="req">*</span></label>
+                <input type="text" id="contact-name" name="name" class="form-control" placeholder="例如：王先生 / Alex" autocomplete="name" required>
+                <span id="error-name" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-info" class="form-label">聯絡方式（Email 或 LinkedIn）<span class="req">*</span></label>
+                <input type="text" id="contact-info" name="contact" class="form-control" placeholder="例如：name@example.com" required>
+                <span id="error-contact" class="field-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-topic" class="form-label">交流主題</label>
+              <select id="contact-topic" name="topic" class="form-control">
+                <option value="資安工程師職缺交流">資安工程師職缺交流</option>
+                <option value="探討 AI 模型安全與惡意程式分析">探討 AI 模型安全與惡意程式分析</option>
+                <option value="跨界人脈與單純聊聊">跨界人脈與單純聊聊</option>
+                <option value="其他事項">其他事項</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">訊息內容<span class="req">*</span></label>
+              <textarea id="contact-message" name="message" class="form-control" placeholder="請輸入想與德恩交流的內容..." required></textarea>
+              <span id="error-message" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-form-btn" class="btn btn-primary">
+                <span id="submit-btn-spinner" class="btn-spinner is-hidden" aria-hidden="true"></span>
+                <span id="submit-btn-text">送出留言</span>
+              </button>
+              <button type="button" id="reset-form-btn" class="btn btn-ghost">清除重填</button>
+            </div>
+            <p id="form-mode-note" class="form-note"></p>
+          </form>
+
+          <div id="form-success" class="success-banner" role="status" aria-live="polite">
+            <p id="form-success-text"></p>
+            <div class="success-actions">
+              <button type="button" id="copy-message-btn" class="btn btn-secondary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copy-btn-text">一鍵複製留言內容</span>
+              </button>
+              <a id="mailto-message-btn" href="mailto:" class="btn btn-ghost btn-sm">開啟信箱撰寫</a>
+              <button type="button" id="new-message-btn" class="btn btn-ghost btn-sm">再寫一封</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text);">陳德恩 · Chen, Te-En</strong>
+        <p class="footer-copy" style="margin-top:4px;">從風險管理走向數位防禦｜100% 純原生 HTML / CSS / JS 建置</p>
+        <div class="social-row footer-social" aria-label="頁尾社群連結">
+          <a href="https://www.linkedin.com/in/dennischen-9177def/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn（另開新分頁）" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/chen.di.en.635702/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Facebook（另開新分頁）" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/asd3724663/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram（另開新分頁）" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="頁尾導覽">
+        <a href="#home">首頁</a>
+        <a href="#about">關於我</a>
+        <a href="#projects">作品集</a>
+        <a href="#experience">技術與經歷</a>
+        <a href="#cybersecurity">資安方向</a>
+        <a href="#contact">聯絡交流</a>
+      </nav>
+      <p class="footer-copy">© 2026 陳德恩 (Chen, Te-En)</p>
+    </div>
+  </footer>
+
+  <!-- 回到頂部按鈕 -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="回到頁面頂部" title="回到頂部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- 浮動背景音樂開關按鈕 -->
+  <button type="button" id="bgm-toggle" class="bgm-fab" aria-pressed="false" aria-label="開啟背景音樂" title="開啟背景音樂">
+    <svg id="icon-bgm-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    <span id="icon-bgm-on" class="bgm-bars is-hidden" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+
+  <!-- 作品架構與詳情彈窗 -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="modal-badge" class="pill">作品詳情</span>
+          <h2 id="modal-title">作品名稱</h2>
+          <span id="modal-subtitle" class="project-sub" style="margin-bottom:0;">副標題</span>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="關閉詳情視窗">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>作品簡介</h3>
+          <p id="modal-overview"></p>
+        </div>
+        <div class="modal-section">
+          <h3>核心設計原則</h3>
+          <p id="modal-principle"></p>
+        </div>
+        <div class="modal-section">
+          <h3>主要功能</h3>
+          <ul id="modal-features" class="bullet-list"></ul>
+        </div>
+        <div class="modal-section">
+          <h3>核心技術與安全邊界</h3>
+          <ul id="modal-tech" class="bullet-list"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="modal-filename" class="modal-filename"></span>
+        <div class="modal-footer-btns">
+          <button type="button" id="modal-preview-btn" class="btn btn-secondary btn-sm">站內預覽</button>
+          <a id="modal-launch-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-launch-project="">開啟完整工具 ↗</a>
+          <button type="button" id="modal-cancel-btn" class="btn btn-ghost btn-sm">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 站內全螢幕工具預覽彈窗 -->
+  <div id="tool-preview-modal" class="modal-backdrop preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="preview-modal-title" style="font-size:1.05rem; margin:0;">作品即時預覽</h2>
+          <span id="preview-modal-sub" class="project-sub" style="margin:2px 0 0; font-size:0.78rem;"></span>
+        </div>
+        <div class="preview-modal-actions">
+          <a id="preview-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">新分頁開啟 ↗</a>
+          <button type="button" id="preview-modal-close" class="icon-btn" aria-label="關閉預覽">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="preview-iframe-wrap">
+        <iframe id="tool-preview-iframe" class="preview-iframe" title="作品即時預覽"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 背景音樂元素（點擊開關後才載入音訊） -->
+  <audio id="bgm-audio" preload="none" loop referrerpolicy="no-referrer"></audio>
+
+  <!-- 輕量提示訊息 (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         0. 集中設定區（照片、信箱與作品集預設連結）
+         ====================================================================== */
+      const PROFILE_PHOTO_URL = 'https://i.pinimg.com/736x/a1/ea/21/a1ea2107ad4313cf95fc33620423e59e.jpg';
+
+      /* 背景音樂網址（可開關循環播放；預設靜音待機，點擊按鈕後才載入） */
+      const BGM_AUDIO_URL = 'https://img.ai365.fans/artworks/bc0d9753-f5f0-4719-bcd0-818840747631/c2n4d3n1nm7.mp3';
+
+      /* 聯絡信箱（備用 mailto 收件人，留空時不會在原始碼暴露您的 Email） */
+      const CONTACT_EMAIL = '';
+
+      /* 免費表單轉寄設定（擇一填入即可啟用真正寄信，不會暴露真實 Email）：
+         1. 推薦 Web3Forms（免費 250 封/月）：至 https://web3forms.com 驗證信箱取得 Access Key（公開別名，可安全放前端）
+         2. 備選 Formspree（免費 50 封/月）：貼上 https://formspree.io/f/xxxxxxxx 端點網址 */
+      const CONTACT_FORM_CONFIG = {
+        web3formsAccessKey: '',
+        formspreeEndpoint: ''
+      };
+
+      /* 作品集線上連結（AI365） */
+      const PROJECT_LINKS = {
+        netops: 'https://ai365.fans/artwork.html?id=9ea6d2c1-22cf-48e4-8bda-1f5e247f7813',
+        pii: 'https://ai365.fans/artwork.html?id=91998c0e-4e50-4260-9b83-8cc2fe81faf8',
+        merge: 'https://ai365.fans/artwork.html?id=e9058d19-96eb-4362-b590-bbc7352b2838',
+        template: 'https://ai365.fans/artwork.html?id=b081d582-f9e0-4e9f-b820-5c4d138f2347'
+      };
+
+      const THEME_STORAGE_KEY = 'deen_portfolio_theme_v1';
+
+      const PROJECT_DETAILS = {
+        netops: {
+          badge: '網路維運 · 100% 離線',
+          title: '企業網路監控臺',
+          subtitle: 'Wi-Fi 7 NetOps Console',
+          fileLabel: '網路監控室ver2.html',
+          overview: '專為中小企業分析 ASUS RT-BE82U Wi-Fi 7 路由器系統日誌、定位無線網路異常與建立 3D 互動監控場景而設計的單檔離線網頁。所有解析與運算皆在瀏覽器記憶體完成，捨棄冰冷黑底，改採溫暖低疲勞的雜誌資訊圖表風格並支援夜間模式。',
+          principle: '在資料零外傳的本機邊界內，透過嚴謹的資料契約、MAC 正規化與訊噪分離，將雜亂的連線紀錄轉化為直覺的空間狀態與可執行的排錯優先順序。',
+          features: [
+            '漸進式三步驟本機匯入精靈（syslog .txt、設備清冊 .csv 含 3×3 欄位對映與即時對帳、選用 3D 場景圖）。',
+            '結論導向診斷分析欄：包含「重點」、「改善方案（P0–P2 與驗收指標）」與「設備」搜尋篩選分頁。',
+            '雙模 3D 互動場景：支援平面圖疊加模式（含「調整位置」拖曳記憶）與純程式模擬 3D 等距模式平滑切換。',
+            '高質感雙層拋物飛線（底軌＋流光脈衝），區分 5GHz、2.4GHz、警示、嚴重異常與 WAN 斷線警示。',
+            '多軌 5 分鐘事件時間軸：獨立呈現對外線路、倉庫與行政區軌道，支援拖曳、倍速回放（1x–10x）與異常跳轉。'
+          ],
+          tech: [
+            '零外傳單檔架構：零後端、零 CDN、零外部字型與網路請求，雙擊即可離線執行。',
+            '確定性解析與訊噪分離：自動將 MAC 統一轉大寫、排除路由器 BSSID，並過濾下班正常離開雜訊。',
+            '純原生 Canvas 2D 等距立體投影與 SVG 貝茲飛線濾鏡，避免外部 3D 庫斷線白畫面。',
+            '透過 localStorage 依圖片檔名記憶自訂區域百分比座標，並內建一鍵示範資料。'
+          ]
+        },
+        pii: {
+          badge: '資安與隱私 · 100% 離線',
+          title: '完全離線個資去識別化工具',
+          subtitle: 'Local-Only PII De-identifier',
+          fileLabel: '去識別化工具v2.html',
+          overview: '一套 100% 離線運作的單檔網頁版個資去識別化系統，協助使用者在分享或分析含敏感資訊的報表前，於瀏覽器本機完成自動偵測、逐欄去識別處理、即時前後對照與合規稽核留存。',
+          principle: '個資去識別化的核心不是把欄位變亂碼，而是在零資料外流的前提下，兼顧合規風險降低與資料分析可用性（Utility）。',
+          features: [
+            '自動偵測姓名、身分證字號、電話、Email、金融帳號、生日、日期與敏感金額並標示高／中／低風險。',
+            '提供假名化、遮罩、泛化、等比例縮放、數值微擾與完全抹除六大策略，支援逐欄進階參數微調。',
+            '即時預覽刪除線對照，並針對縮放與微擾欄位自動計算「原始平均 vs 處理後平均」可用性檢核。',
+            '支援「僅保護高風險」一鍵套用、規則 JSON 範本匯出／匯入，以及假名對照表獨立匯出。',
+            '內建客戶、醫療、薪資、電商與學籍五組模擬測試集，並支援列印／另存 PDF 稽核報告。'
+          ],
+          tech: [
+            '雙軌檔案解析：內建 RFC-4180 CSV 解析器，並自動偵測同資料夾本機 SheetJS（./xlsx.full.min.js）。',
+            '確定性 FNV-1a 加鹽雜湊假名化與受控微擾雜訊，確保同筆輸入結果一致且可重現。',
+            '所有資料僅存於瀏覽器記憶體，重新整理即清除；嚴禁 fetch / XHR / WebSocket 請求。',
+            '匯出 CSV 自動附加 UTF-8 BOM，避免 Excel 雙擊開啟中文亂碼。'
+          ]
+        },
+        merge: {
+          badge: '資料工程與對帳 · 100% 離線',
+          title: '離線多檔 Excel CSV 自動合併與彙整對帳工具',
+          subtitle: 'Offline Multi-File Merge & Reconciliation',
+          fileLabel: '離線多檔Excel_CSV合併工具.html',
+          overview: '專為跨區域、跨月份多份 Excel / CSV 報表整合所設計的單檔一頁式離線工具。從第一性原則出發，在瀏覽器記憶體內完成多檔批次匯入、欄位契約對齊、清洗去重、分組彙整與可溯源稽核對帳。',
+          principle: '資料零外傳、欄位契約先於介面、來源可溯源、確定性去重與聚合——絕不無聲遺失任何缺欄或重複資料。',
+          features: [
+            '多檔批次匯入區：支援拖曳或點選多份 .xlsx / .xls / .csv（可追加與移除），列出檔名、大小、工作表、欄位數與原始列數。',
+            '彈性工作表策略：支援「僅合併第一個工作表」、「指定名稱工作表」或「逐檔勾選」，並可設定標題列列號與自動略過空列。',
+            '欄位契約與對齊（Schema Alignment）：自動正規化空白、大小寫與全半形括號，提供聯集（Union）、交集（Intersection）與基準檔（Template）三種模式及手動別名對應。',
+            '強制來源溯源與清洗去重：自動新增 _來源檔名、_來源工作表與 _原始列號；支援保留前置零、千分位轉數值、Excel 序列號轉日期，以及全列或複合主鍵去重（僅標記／留首筆／留末筆，重複列獨立收錄稽核清單）。',
+            '合併明細總表與快速彙整摘要表：支援分頁／虛擬捲動、依來源檔名篩選與高亮異常，並可自選 1–2 個分組維度執行 SUM / COUNT / AVG / MIN / MAX 聚合；內建一鍵載入 3 份範例資料。'
+          ],
+          tech: [
+            '零外傳單檔架構：嚴禁 fetch / XHR / WebSocket 與外部 CDN 字型或腳本，所有解析與聚合皆在瀏覽器記憶體完成。',
+            '雙軌檔案解析與容錯降級：優先偵測同資料夾本機 SheetJS（./xlsx.full.min.js）；未放置時自動降級為原生 RFC-4180 CSV 解析器並顯示明確離線提示。',
+            '確定性聚合管線：先建立標準化欄位映射與型別規則，再進行主鍵雜湊去重與 Group By，確保相同輸入結果完全可重現。',
+            '大檔效能與合規輸出：採用 tabular-nums 等寬對齊、原生 Blob 下載與 @media print 列印樣式表交付稽核報表。'
+          ]
+        },
+        template: {
+          badge: '資料工程與對帳 · 100% 離線',
+          title: '離線出貨單主從套表自動化系統｜ExcelJS + JSZip',
+          subtitle: 'Offline Master-Detail Template Automation',
+          fileLabel: '離線出貨單套表系統.html',
+          overview: '針對企業固定格式報表（如出貨單、對帳單、薪資通知單）打造的單檔一頁式離線套表系統。搭配同資料夾的 ExcelJS 與 JSZip，上傳資料檔與固定格式模板檔即可自動完成主從套表並批次封裝下載 ZIP。',
+          principle: '資料零外傳、模板不可變性、格式保真、非同步防卡頓與批次可稽核，在保留原始 Excel 排版與公式的前提下消除人工複製貼上風險。',
+          features: [
+            '雙檔匯入與依賴防呆：資料檔支援 .xlsx（ExcelJS）與 .csv（原生 RFC-4180），模板檔支援 .xlsx 並可勾選套表工作表；啟動時自動檢查 exceljs.min.js 與 jszip.min.js，缺檔顯示醒目紅框提示。',
+            '佔位符自動掃描（模式 A）：掃描所有儲存格（含將 Excel richText 陣列串接比對，防止 {{...}} 被拆斷），自動同名對應資料欄位並支援手動調整。',
+            '手動儲存格座標對應（模式 B）：支援直接設定如 B3、D10 對應資料欄位，免修改既有報表模板即可套用。',
+            '型別保真、空值與公式保護：單一佔位符保留原始數值／日期型別以維持千分位與格式；絕不覆寫不含佔位符的公式儲存格，並支援自訂空值替代文字。',
+            '雙輸出模式與一鍵測試：支援「一列產出一檔（1-to-1）」批次打包 ZIP 與「單一多工作表檔案」（自動截斷超過 31 字元之工作表名稱）；內建動態生成範例模板與 5 筆模擬資料。'
+          ],
+          tech: [
+            'file:// 相容離線架構：採用傳統 <script src="./..."> 載入同層 exceljs.min.js 與 jszip.min.js，避開 type="module" 在本機雙擊開啟觸發的 CORS 限制。',
+            'ExcelJS 格式保真與模板不可變性：直接操作 OOXML 保留字型、框線、底色、欄寬與合併儲存格；每份輸出皆從模板原始 ArrayBuffer 重載乾淨副本，並設定 fullCalcOnLoad = true 強制重算公式。',
+            '非同步防卡頓管線：批次迴圈中定期透過 setTimeout(r, 0) 釋放主執行緒，提供即時進度條與中途取消機制。',
+            'JSZip 記憶體封裝：將各份工作簿轉為 Buffer 後於記憶體壓縮，透過原生 Blob 觸發單次 ZIP 下載。'
+          ]
+        }
+      };
+
+      let currentModalProjectId = null;
+      let lastFocusedTrigger = null;
+      let lastFormattedMessage = '';
+      let toastTimer = null;
+
+      /* ======================================================================
+         1. 通用工具函式（Toast、剪貼簿、URL 安全處理）
+         ====================================================================== */
+      const toastEl = document.getElementById('toast');
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      function copyTextToClipboard(text) {
+        if (!text) return false;
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function sanitizeUrl(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return '';
+        if (/^(javascript|vbscript|data):/i.test(trimmed)) return '';
+        return trimmed;
+      }
+
+      /* ======================================================================
+         2. 形象照載入與無縫降級
+         ====================================================================== */
+      function initProfilePhotos() {
+        const url = sanitizeUrl(PROFILE_PHOTO_URL);
+        if (!url) return;
+
+        const targets = [
+          { wrap: document.getElementById('hero-portrait-card'), img: document.getElementById('hero-portrait-img') },
+          { wrap: document.getElementById('about-avatar'), img: document.getElementById('about-avatar-img') }
+        ];
+
+        targets.forEach(function (item) {
+          if (!item.wrap || !item.img) return;
+          item.img.referrerPolicy = 'no-referrer';
+          item.img.addEventListener('load', function () {
+            if (item.img.naturalWidth > 0) {
+              item.wrap.classList.add('has-photo');
+            }
+          });
+          item.img.addEventListener('error', function () {
+            item.wrap.classList.remove('has-photo');
+          });
+          item.img.src = url;
+          if (item.img.complete && item.img.naturalWidth > 0) {
+            item.wrap.classList.add('has-photo');
+          }
+        });
+      }
+
+      /* ======================================================================
+         3. 日／夜間主題切換
+         ====================================================================== */
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconMoon = document.getElementById('icon-moon');
+      const iconSun = document.getElementById('icon-sun');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        if (iconMoon) iconMoon.classList.toggle('is-hidden', isDark);
+        if (iconSun) iconSun.classList.toggle('is-hidden', !isDark);
+        if (themeToggle) {
+          themeToggle.setAttribute('aria-label', isDark ? '切換淺色模式' : '切換深色模式');
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_STORAGE_KEY);
+        } catch (err) {
+          saved = null;
+        }
+        applyTheme(saved === 'dark' ? 'dark' : 'light');
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const next = isDark ? 'light' : 'dark';
+          applyTheme(next);
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, next);
+          } catch (err) {
+            // 忽略無痕或受限環境儲存錯誤
+          }
+        });
+      }
+
+      /* ======================================================================
+         3.5 背景音樂開關（BGM Player）
+         ====================================================================== */
+      const bgmAudio = document.getElementById('bgm-audio');
+      const bgmToggle = document.getElementById('bgm-toggle');
+      const iconBgmOff = document.getElementById('icon-bgm-off');
+      const iconBgmOn = document.getElementById('icon-bgm-on');
+      let bgmLoaded = false;
+
+      function updateBgmUI(isPlaying) {
+        if (!bgmToggle) return;
+        bgmToggle.classList.toggle('is-playing', isPlaying);
+        bgmToggle.setAttribute('aria-pressed', String(isPlaying));
+        bgmToggle.setAttribute('aria-label', isPlaying ? '暫停背景音樂' : '開啟背景音樂');
+        bgmToggle.setAttribute('title', isPlaying ? '暫停背景音樂' : '開啟背景音樂');
+        if (iconBgmOff) iconBgmOff.classList.toggle('is-hidden', isPlaying);
+        if (iconBgmOn) iconBgmOn.classList.toggle('is-hidden', !isPlaying);
+      }
+
+      function initBgmPlayer() {
+        if (!bgmAudio || !bgmToggle) return;
+        const safeUrl = sanitizeUrl(BGM_AUDIO_URL);
+        if (!safeUrl) {
+          bgmToggle.classList.add('is-hidden');
+          return;
+        }
+
+        bgmAudio.volume = 0.35;
+        bgmAudio.loop = true;
+
+        bgmAudio.addEventListener('play', function () {
+          updateBgmUI(true);
+        });
+
+        bgmAudio.addEventListener('pause', function () {
+          updateBgmUI(false);
+        });
+
+        bgmAudio.addEventListener('error', function () {
+          bgmLoaded = false;
+          updateBgmUI(false);
+          showToast('背景音樂載入失敗，請確認網路連線或音訊連結是否可用。');
+        });
+
+        bgmToggle.addEventListener('click', function () {
+          if (!bgmAudio.paused) {
+            bgmAudio.pause();
+            showToast('背景音樂已暫停');
+            return;
+          }
+
+          if (!bgmLoaded) {
+            bgmAudio.src = safeUrl;
+            bgmLoaded = true;
+          }
+
+          try {
+            const playPromise = bgmAudio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(function () {
+                showToast('背景音樂已開啟');
+              }).catch(function () {
+                updateBgmUI(false);
+                showToast('瀏覽器暫時阻擋音訊播放或無法連線至音樂來源，請再試一次。');
+              });
+            } else {
+              showToast('背景音樂已開啟');
+            }
+          } catch (err) {
+            updateBgmUI(false);
+            showToast('無法播放背景音樂，請稍後再試。');
+          }
+        });
+      }
+
+      /* ======================================================================
+         4. 行動版選單與一頁式捲動同步高亮 (Scroll-Spy)
+         ====================================================================== */
+      const menuToggle = document.getElementById('menu-toggle');
+      const primaryNav = document.getElementById('primary-nav');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+      const navLinks = document.querySelectorAll('#primary-nav .nav-link');
+      const sections = Array.from(document.querySelectorAll('main .page-section[id]'));
+      const backToTopBtn = document.getElementById('back-to-top');
+
+      function closeMobileMenu() {
+        if (!primaryNav || !menuToggle) return;
+        primaryNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', '開啟導覽選單');
+        if (iconMenu) iconMenu.classList.remove('is-hidden');
+        if (iconClose) iconClose.classList.add('is-hidden');
+      }
+
+      function openMobileMenu() {
+        if (!primaryNav || !menuToggle) return;
+        primaryNav.classList.add('is-open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', '關閉導覽選單');
+        if (iconMenu) iconMenu.classList.add('is-hidden');
+        if (iconClose) iconClose.classList.remove('is-hidden');
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', function () {
+          if (primaryNav.classList.contains('is-open')) {
+            closeMobileMenu();
+          } else {
+            openMobileMenu();
+          }
+        });
+      }
+
+      // 點擊外部自動關閉手機選單
+      document.addEventListener('click', function (event) {
+        if (!primaryNav || !primaryNav.classList.contains('is-open')) return;
+        const header = document.getElementById('site-header');
+        if (header && !header.contains(event.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      function setActiveNav(sectionId) {
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute('href') === '#' + sectionId;
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      let scrollTicking = false;
+
+      function updateActiveSectionOnScroll() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle('is-visible', scrollY > 360);
+        }
+
+        if (!sections.length) return;
+        const nearBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+        if (nearBottom) {
+          setActiveNav(sections[sections.length - 1].id);
+          return;
+        }
+
+        const offset = 130;
+        let currentId = sections[0].id;
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = sections[i].id;
+          }
+        }
+        setActiveNav(currentId);
+      }
+
+      window.addEventListener('scroll', function () {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function () {
+          updateActiveSectionOnScroll();
+          scrollTicking = false;
+        });
+      }, { passive: true });
+
+      function scrollToSectionById(id, smooth) {
+        const target = document.getElementById(id);
+        if (!target) return false;
+        closeMobileMenu();
+        closeProjectModal(false);
+        closeToolPreview(false);
+        target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        setActiveNav(id);
+        return true;
+      }
+
+      function initOnePageNav() {
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          const href = link.getAttribute('href');
+          if (!href || href === '#' || href === '#main-content') return;
+          link.addEventListener('click', function (event) {
+            const targetId = href.slice(1);
+            if (!document.getElementById(targetId)) return;
+            event.preventDefault();
+            const expFilter = link.getAttribute('data-exp-filter');
+            if (expFilter) {
+              applyExperienceFilter(expFilter);
+            }
+            scrollToSectionById(targetId, true);
+            if (window.history && typeof window.history.replaceState === 'function') {
+              try {
+                window.history.replaceState(null, '', '#' + targetId);
+              } catch (err) {
+                // 忽略沙盒環境 history 限制
+              }
+            }
+          });
+        });
+
+        if (backToTopBtn) {
+          backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setActiveNav('home');
+          });
+        }
+
+        // 若網址初始帶有 hash，定位至該區塊
+        const initialHash = (window.location.hash || '').replace(/^#/, '');
+        if (initialHash && document.getElementById(initialHash)) {
+          setTimeout(function () {
+            scrollToSectionById(initialHash, false);
+          }, 60);
+        } else {
+          updateActiveSectionOnScroll();
+        }
+      }
+
+      /* ======================================================================
+         5. 作品集詳情與站內預覽
+         ====================================================================== */
+      const projectModal = document.getElementById('project-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCancelBtn = document.getElementById('modal-cancel-btn');
+      const modalPreviewBtn = document.getElementById('modal-preview-btn');
+      const modalLaunchLink = document.getElementById('modal-launch-link');
+
+      const toolPreviewModal = document.getElementById('tool-preview-modal');
+      const previewModalClose = document.getElementById('preview-modal-close');
+      const previewIframe = document.getElementById('tool-preview-iframe');
+      const previewOpenTab = document.getElementById('preview-open-tab');
+
+      function initProjectLinks() {
+        document.querySelectorAll('[data-launch-project]').forEach(function (anchor) {
+          const id = anchor.getAttribute('data-launch-project');
+          const url = id ? sanitizeUrl(PROJECT_LINKS[id]) : '';
+          if (url) {
+            anchor.setAttribute('href', url);
+          }
+        });
+      }
+
+      function fillModalList(ulEl, items) {
+        if (!ulEl) return;
+        ulEl.innerHTML = '';
+        items.forEach(function (text) {
+          const li = document.createElement('li');
+          li.textContent = text;
+          ulEl.appendChild(li);
+        });
+      }
+
+      function openProjectModal(projectId, triggerEl) {
+        const data = PROJECT_DETAILS[projectId];
+        const url = sanitizeUrl(PROJECT_LINKS[projectId]);
+        if (!data || !projectModal) return;
+
+        currentModalProjectId = projectId;
+        lastFocusedTrigger = triggerEl || document.activeElement;
+
+        document.getElementById('modal-badge').textContent = data.badge;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-subtitle').textContent = data.subtitle;
+        document.getElementById('modal-overview').textContent = data.overview;
+        document.getElementById('modal-principle').textContent = data.principle;
+        document.getElementById('modal-filename').textContent = data.fileLabel + ' · AI365 線上展示';
+        modalLaunchLink.setAttribute('data-launch-project', projectId);
+        modalLaunchLink.setAttribute('href', url || '#projects');
+
+        fillModalList(document.getElementById('modal-features'), data.features);
+        fillModalList(document.getElementById('modal-tech'), data.tech);
+
+        projectModal.classList.add('is-open');
+        projectModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalCloseBtn.focus();
+      }
+
+      function closeProjectModal(restoreFocus) {
+        if (!projectModal || !projectModal.classList.contains('is-open')) return;
+        projectModal.classList.remove('is-open');
+        projectModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (restoreFocus !== false && lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+          lastFocusedTrigger = null;
+        }
+      }
+
+      function openToolPreview(id, triggerEl) {
+        const detail = PROJECT_DETAILS[id];
+        const url = sanitizeUrl(PROJECT_LINKS[id]);
+        if (!detail || !url || !toolPreviewModal) return;
+
+        closeProjectModal(false);
+        if (triggerEl) lastFocusedTrigger = triggerEl;
+
+        document.getElementById('preview-modal-title').textContent = detail.title;
+        document.getElementById('preview-modal-sub').textContent = 'AI365 線上作品（若無法內嵌顯示，請點右側「新分頁開啟 ↗」）';
+        previewOpenTab.setAttribute('href', url);
+        previewIframe.src = url;
+
+        toolPreviewModal.classList.add('is-open');
+        toolPreviewModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        previewModalClose.focus();
+      }
+
+      function closeToolPreview(restoreFocus) {
+        if (!toolPreviewModal || !toolPreviewModal.classList.contains('is-open')) return;
+        toolPreviewModal.classList.remove('is-open');
+        toolPreviewModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        previewIframe.removeAttribute('src');
+        if (restoreFocus !== false && lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+          lastFocusedTrigger = null;
+        }
+      }
+
+      document.querySelectorAll('[data-open-project]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openProjectModal(btn.getAttribute('data-open-project'), btn);
+        });
+      });
+
+      if (modalCloseBtn) {
+        modalCloseBtn.addEventListener('click', function () {
+          closeProjectModal(true);
+        });
+      }
+
+      if (modalCancelBtn) {
+        modalCancelBtn.addEventListener('click', function () {
+          closeProjectModal(true);
+        });
+      }
+
+      if (projectModal) {
+        projectModal.addEventListener('click', function (event) {
+          if (event.target === projectModal) closeProjectModal(true);
+        });
+      }
+
+      if (modalPreviewBtn) {
+        modalPreviewBtn.addEventListener('click', function () {
+          if (currentModalProjectId) {
+            openToolPreview(currentModalProjectId, modalPreviewBtn);
+          }
+        });
+      }
+
+      if (previewModalClose) {
+        previewModalClose.addEventListener('click', function () {
+          closeToolPreview(true);
+        });
+      }
+
+      if (toolPreviewModal) {
+        toolPreviewModal.addEventListener('click', function (event) {
+          if (event.target === toolPreviewModal) closeToolPreview(true);
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        if (toolPreviewModal && toolPreviewModal.classList.contains('is-open')) {
+          closeToolPreview(true);
+        } else if (projectModal && projectModal.classList.contains('is-open')) {
+          closeProjectModal(true);
+        } else if (primaryNav && primaryNav.classList.contains('is-open')) {
+          closeMobileMenu();
+          if (menuToggle) menuToggle.focus();
+        }
+      });
+
+      /* ======================================================================
+         6. 作品集與經歷分類篩選
+         ====================================================================== */
+      const projectFilterBtns = document.querySelectorAll('.filter-btn[data-proj-filter]');
+      const projectCards = document.querySelectorAll('.project-card[data-proj-category]');
+
+      function applyProjectFilter(category) {
+        projectFilterBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-proj-filter') === category));
+        });
+        projectCards.forEach(function (card) {
+          const match = category === 'all' || card.getAttribute('data-proj-category') === category;
+          card.classList.toggle('is-hidden', !match);
+        });
+        updateActiveSectionOnScroll();
+      }
+
+      projectFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyProjectFilter(btn.getAttribute('data-proj-filter') || 'all');
+        });
+      });
+
+      const expFilterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+      const expCards = document.querySelectorAll('.exp-card[data-category]');
+
+      function applyExperienceFilter(category) {
+        expFilterBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === category));
+        });
+        expCards.forEach(function (card) {
+          const match = category === 'all' || card.getAttribute('data-category') === category;
+          card.classList.toggle('is-hidden', !match);
+        });
+        updateActiveSectionOnScroll();
+      }
+
+      expFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyExperienceFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      /* ======================================================================
+         7. 聯絡交流：主題卡片連動、表單驗證、表單轉寄與一鍵複製
+         ====================================================================== */
+      const topicCards = document.querySelectorAll('.topic-card[data-topic]');
+      const topicSelect = document.getElementById('contact-topic');
+      const contactForm = document.getElementById('contact-form');
+      const botcheckInput = document.getElementById('contact-botcheck');
+      const nameInput = document.getElementById('contact-name');
+      const contactInput = document.getElementById('contact-info');
+      const messageInput = document.getElementById('contact-message');
+      const submitBtn = document.getElementById('submit-form-btn');
+      const submitSpinner = document.getElementById('submit-btn-spinner');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const formModeNote = document.getElementById('form-mode-note');
+      const successBanner = document.getElementById('form-success');
+      const successBannerText = document.getElementById('form-success-text');
+      const copyBtn = document.getElementById('copy-message-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      const mailtoBtn = document.getElementById('mailto-message-btn');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+      const newMessageBtn = document.getElementById('new-message-btn');
+      let isSubmittingForm = false;
+
+      function getActiveFormService() {
+        const w3Key = String(CONTACT_FORM_CONFIG.web3formsAccessKey || '').trim();
+        if (w3Key && !/YOUR_|請填入/i.test(w3Key)) {
+          return { provider: 'web3forms', key: w3Key, endpoint: 'https://api.web3forms.com/submit' };
+        }
+        const fsUrl = String(CONTACT_FORM_CONFIG.formspreeEndpoint || '').trim();
+        if (/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]+$/i.test(fsUrl)) {
+          return { provider: 'formspree', endpoint: fsUrl };
+        }
+        return null;
+      }
+
+      function syncContactFormMode() {
+        const service = getActiveFormService();
+        if (submitBtnText) {
+          submitBtnText.textContent = service ? '送出留言' : '產生留言草稿';
+        }
+        if (formModeNote) {
+          if (service) {
+            formModeNote.textContent = '訊息將透過 HTTPS 加密轉寄至德恩的收件信箱（收件地址不對外公開）。';
+          } else {
+            formModeNote.textContent = '目前尚未填入寄信服務 Key，送出後將以「草稿模式」整理內容供複製或開啟信箱寄出。';
+          }
+        }
+      }
+
+      function setSubmittingState(loading) {
+        isSubmittingForm = loading;
+        if (submitBtn) submitBtn.disabled = loading;
+        if (resetFormBtn) resetFormBtn.disabled = loading;
+        if (submitSpinner) submitSpinner.classList.toggle('is-hidden', !loading);
+        if (submitBtnText) {
+          submitBtnText.textContent = loading ? '傳送中...' : (getActiveFormService() ? '送出留言' : '產生留言草稿');
+        }
+      }
+
+      function showFormBanner(variant, text, options) {
+        if (!successBanner || !successBannerText) return;
+        const opts = options || {};
+        successBanner.classList.remove('is-warning', 'is-error');
+        if (variant === 'warning') successBanner.classList.add('is-warning');
+        if (variant === 'error') successBanner.classList.add('is-error');
+        successBannerText.textContent = text;
+        if (copyBtnText) copyBtnText.textContent = opts.copyLabel || '一鍵複製留言內容';
+        if (mailtoBtn) mailtoBtn.classList.toggle('is-hidden', opts.showMailto === false);
+        successBanner.classList.add('is-visible');
+        successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
+      }
+
+      async function sendContactForm(service, data) {
+        const emailDetected = isValidEmail(data.contact);
+        const subjectLine = '[個人網站] ' + data.topic + ' - ' + data.name;
+        let payload;
+
+        if (service.provider === 'web3forms') {
+          payload = {
+            access_key: service.key,
+            from_name: '陳德恩個人網站',
+            subject: subjectLine,
+            name: data.name,
+            '聯絡方式': data.contact,
+            '交流主題': data.topic,
+            message: data.message,
+            botcheck: false
+          };
+          if (emailDetected) {
+            payload.email = data.contact;
+            payload.replyto = data.contact;
+          }
+        } else {
+          payload = {
+            _subject: subjectLine,
+            name: data.name,
+            contact: data.contact,
+            topic: data.topic,
+            message: data.message
+          };
+          if (emailDetected) {
+            payload.email = data.contact;
+            payload._replyto = data.contact;
+          }
+        }
+
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+        try {
+          const response = await fetch(service.endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          });
+
+          let result = null;
+          try {
+            result = await response.json();
+          } catch (parseErr) {
+            result = null;
+          }
+
+          if (service.provider === 'web3forms') {
+            if (response.ok && result && result.success === true) return { ok: true };
+            return { ok: false, reason: (result && result.message) || ('HTTP ' + response.status) };
+          }
+
+          if (response.ok) return { ok: true };
+          const fsReason = result && Array.isArray(result.errors)
+            ? result.errors.map(function (e) { return e.message; }).filter(Boolean).join('、')
+            : '';
+          return { ok: false, reason: fsReason || ('HTTP ' + response.status) };
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            return { ok: false, reason: '連線逾時' };
+          }
+          return { ok: false, reason: '網路連線異常或受限於目前預覽環境' };
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+        }
+      }
+
+      function syncTopicCards(selectedValue) {
+        topicCards.forEach(function (card) {
+          card.setAttribute('aria-pressed', String(card.getAttribute('data-topic') === selectedValue));
+        });
+      }
+
+      topicCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const val = card.getAttribute('data-topic');
+          if (topicSelect) topicSelect.value = val;
+          syncTopicCards(val);
+        });
+      });
+
+      if (topicSelect) {
+        topicSelect.addEventListener('change', function () {
+          syncTopicCards(topicSelect.value);
+        });
+      }
+
+      function setFieldError(inputEl, errorId, message) {
+        const errEl = document.getElementById(errorId);
+        if (inputEl) inputEl.classList.toggle('is-invalid', Boolean(message));
+        if (errEl) errEl.textContent = message || '';
+      }
+
+      function resetContactForm() {
+        if (!contactForm || isSubmittingForm) return;
+        contactForm.reset();
+        setFieldError(nameInput, 'error-name', '');
+        setFieldError(contactInput, 'error-contact', '');
+        setFieldError(messageInput, 'error-message', '');
+        if (topicSelect) syncTopicCards(topicSelect.value);
+        if (successBanner) {
+          successBanner.classList.remove('is-visible', 'is-warning', 'is-error');
+        }
+        lastFormattedMessage = '';
+      }
+
+      if (nameInput) nameInput.addEventListener('input', function () { setFieldError(nameInput, 'error-name', ''); });
+      if (contactInput) contactInput.addEventListener('input', function () { setFieldError(contactInput, 'error-contact', ''); });
+      if (messageInput) messageInput.addEventListener('input', function () { setFieldError(messageInput, 'error-message', ''); });
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          if (isSubmittingForm) return;
+
+          // Honeypot 攔截：靜默回應成功，不消耗寄信額度
+          if (botcheckInput && botcheckInput.checked) {
+            contactForm.reset();
+            showFormBanner('success', '感謝您的留言！', { showMailto: false });
+            return;
+          }
+
+          const nameVal = nameInput.value.trim();
+          const contactVal = contactInput.value.trim();
+          const topicVal = topicSelect.value;
+          const messageVal = messageInput.value.trim();
+
+          let firstInvalid = null;
+
+          if (!nameVal) {
+            setFieldError(nameInput, 'error-name', '請輸入您的稱呼。');
+            firstInvalid = firstInvalid || nameInput;
+          } else {
+            setFieldError(nameInput, 'error-name', '');
+          }
+
+          if (!contactVal) {
+            setFieldError(contactInput, 'error-contact', '請提供 Email 或其他聯絡方式。');
+            firstInvalid = firstInvalid || contactInput;
+          } else {
+            setFieldError(contactInput, 'error-contact', '');
+          }
+
+          if (!messageVal) {
+            setFieldError(messageInput, 'error-message', '請輸入想交流的訊息內容。');
+            firstInvalid = firstInvalid || messageInput;
+          } else {
+            setFieldError(messageInput, 'error-message', '');
+          }
+
+          if (firstInvalid) {
+            firstInvalid.focus();
+            showToast('請先補齊標示 * 的必填欄位。');
+            return;
+          }
+
+          lastFormattedMessage = [
+            '【來自個人網站的交流訊息】',
+            '稱呼：' + nameVal,
+            '聯絡方式：' + contactVal,
+            '交流主題：' + topicVal,
+            '訊息內容：',
+            messageVal
+          ].join('\n');
+
+          if (mailtoBtn) {
+            const subject = encodeURIComponent('[' + topicVal + '] 來自 ' + nameVal + ' 的交流訊息');
+            const body = encodeURIComponent(lastFormattedMessage);
+            mailtoBtn.setAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body);
+          }
+
+          const service = getActiveFormService();
+          if (!service) {
+            showFormBanner(
+              'warning',
+              '留言草稿已整理完成！因網站尚未填入 Web3Forms Access Key，目前尚未自動寄出，請直接複製內容或開啟信箱傳送。',
+              { showMailto: true, copyLabel: '一鍵複製留言內容' }
+            );
+            showToast('已整理為留言草稿（尚未設定寄信 Key）。');
+            return;
+          }
+
+          setSubmittingState(true);
+          const outcome = await sendContactForm(service, {
+            name: nameVal,
+            contact: contactVal,
+            topic: topicVal,
+            message: messageVal
+          });
+          setSubmittingState(false);
+
+          if (outcome.ok) {
+            contactForm.reset();
+            if (topicSelect) syncTopicCards(topicSelect.value);
+            showFormBanner(
+              'success',
+              '訊息已成功寄出！德恩收到後會盡快透過您留下的聯絡方式回覆，感謝您的來信。',
+              { showMailto: false, copyLabel: '複製寄出內容備份' }
+            );
+            showToast('訊息已成功寄出！');
+          } else {
+            showFormBanner(
+              'error',
+              '目前無法透過網路自動寄出（' + outcome.reason + '）。您輸入的內容已完整保留，請點擊下方「一鍵複製留言內容」或「開啟信箱撰寫」傳送。',
+              { showMailto: true, copyLabel: '一鍵複製留言內容' }
+            );
+            showToast('自動寄出失敗，請改用複製或信箱備案。');
+          }
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (!lastFormattedMessage) {
+            showToast('目前沒有可複製的留言內容。');
+            return;
+          }
+          showToast(copyTextToClipboard(lastFormattedMessage) ? '已複製留言內容！可直接貼至 Email 或私訊。' : '複製失敗，請手動選取內容。');
+        });
+      }
+
+      if (resetFormBtn) {
+        resetFormBtn.addEventListener('click', function () {
+          if (isSubmittingForm) return;
+          resetContactForm();
+          showToast('已清除表單內容。');
+        });
+      }
+
+      if (newMessageBtn) {
+        newMessageBtn.addEventListener('click', function () {
+          if (isSubmittingForm) return;
+          resetContactForm();
+          if (nameInput) nameInput.focus();
+        });
+      }
+
+      if (mailtoBtn) {
+        mailtoBtn.addEventListener('click', function () {
+          if (!CONTACT_EMAIL) {
+            showToast('尚未設定收件信箱，請於開啟的郵件視窗中填入收件人（或改用一鍵複製）。');
+          }
+        });
+      }
+
+      /* ======================================================================
+         8. 啟動初始化
+         ====================================================================== */
+      initProjectLinks();
+      initProfilePhotos();
+      initTheme();
+      initBgmPlayer();
+      initOnePageNav();
+      syncContactFormMode();
+    })();
+  </script>
+</body>
+</html>
